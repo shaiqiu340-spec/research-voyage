@@ -1,0 +1,64 @@
+// 颜色系统 - 基于 Element Plus 默认色系微调
+$primary-color: #409EFF;
+$success-color: #67C23A;
+$warning-color: #E6A23C;
+$danger-color: #F56C6C;
+$info-color: #909399;
+
+// 管理端主题色 - 深邃蓝
+$admin-primary: #1e3c72;
+$admin-secondary: #2a5298;
+$admin-bg-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+
+// 教师端主题色 - 清新绿
+$teacher-primary: #56ab2f;
+$teacher-secondary: #a8e063;
+$teacher-bg-gradient: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+
+// 文字颜色
+$text-primary: #303133;
+$text-regular: #606266;
+$text-secondary: #909399;
+$text-placeholder: #C0C4CC;
+
+// 边框与分割线
+$border-color: #DCDFE6;
+$border-light: #E4E7ED;
+$border-lighter: #EBEEF5;
+$border-base: 1px solid $border-color;
+
+// 背景色
+$bg-color: #f5f7fa; // 更柔和的浅灰背景
+$bg-white: #ffffff;
+$bg-overlay: rgba(255, 255, 255, 0.9);
+
+// 字体大小
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-base: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-xxl: 24px;
+
+// 间距
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-base: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 20px;
+$spacing-xxl: 24px;
+
+// 圆角
+$border-radius-sm: 4px;
+$border-radius-base: 8px;
+$border-radius-lg: 12px;
+$border-radius-round: 999px;
+
+// 阴影
+$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+$shadow-base: 0 4px 12px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+$shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.1);
+
+// 过渡
+$transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);

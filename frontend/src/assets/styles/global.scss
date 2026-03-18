@@ -1,0 +1,208 @@
+@import './variables.scss';
+
+// CSS Reset & Base
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: $font-size-sm;
+  color: $text-primary;
+  background-color: $bg-color;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 滚动条美化
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c0c4cc;
+  border-radius: 4px;
+  
+  &:hover {
+    background: #909399;
+  }
+}
+
+// 通用工具类
+.clearfix::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// 布局容器
+.page-container {
+  padding: $spacing-xl;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+// 卡片组件样式
+.card {
+  background: $bg-white;
+  border-radius: $border-radius-base;
+  padding: $spacing-xl;
+  box-shadow: $shadow-sm;
+  transition: $transition-base;
+  border: 1px solid transparent;
+
+  &:hover {
+    box-shadow: $shadow-base;
+    transform: translateY(-2px);
+  }
+  
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: $spacing-lg;
+    margin-bottom: $spacing-lg;
+    border-bottom: 1px solid $border-lighter;
+    
+    .title {
+      font-size: $font-size-lg;
+      font-weight: 600;
+      color: $text-primary;
+      display: flex;
+      align-items: center;
+      
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 4px;
+        height: 16px;
+        background-color: $primary-color;
+        margin-right: 8px;
+        border-radius: 2px;
+      }
+    }
+  }
+}
+
+// 统计卡片样式
+.stat-card {
+  background: $bg-white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: $shadow-sm;
+  transition: $transition-base;
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, rgba($primary-color, 0.1) 0%, rgba($primary-color, 0) 100%);
+    border-radius: 50%;
+    z-index: 0;
+  }
+
+  &:hover {
+    box-shadow: $shadow-hover;
+    transform: translateY(-4px);
+  }
+  
+  &__left {
+    z-index: 1;
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: $text-primary;
+      line-height: 1.2;
+      font-family: 'DIN Alternate', 'Roboto', sans-serif;
+    }
+    .stat-label {
+      font-size: $font-size-sm;
+      color: $text-secondary;
+      margin-top: $spacing-xs;
+    }
+  }
+  
+  &__right {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: $bg-color;
+    border-radius: 50%;
+    color: $primary-color;
+    font-size: 32px;
+    transition: $transition-base;
+  }
+  
+  &:hover .stat-card__right {
+    background: rgba($primary-color, 0.1);
+    transform: scale(1.1);
+  }
+}
+
+// 状态标签颜色
+.status-tag {
+  &--pending { color: $warning-color; }
+  &--approved { color: $success-color; }
+  &--rejected { color: $danger-color; }
+}
+
+// 动画辅助类
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-fade-enter-active {
+  transition: all 0.3s ease-out;
+}
+.slide-fade-leave-active {
+  transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
+}
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+  transform: translateX(20px);
+  opacity: 0;
+}

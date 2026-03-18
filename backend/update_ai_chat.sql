@@ -1,0 +1,23 @@
+
+-- AI 问答会话表
+CREATE TABLE IF NOT EXISTS t_ai_chat_session (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    user_id BIGINT NOT NULL COMMENT '用户ID',
+    title VARCHAR(100) NOT NULL COMMENT '会话标题',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted INT DEFAULT 0,
+    INDEX idx_user_id (user_id)
+) COMMENT 'AI 问答会话表';
+
+-- AI 问答消息表
+CREATE TABLE IF NOT EXISTS t_ai_chat_message (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    session_id BIGINT NOT NULL COMMENT '会话ID',
+    role VARCHAR(20) NOT NULL COMMENT '角色：user/ai',
+    content TEXT NOT NULL COMMENT '消息内容',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted INT DEFAULT 0,
+    INDEX idx_session_id (session_id)
+) COMMENT 'AI 问答消息表';
