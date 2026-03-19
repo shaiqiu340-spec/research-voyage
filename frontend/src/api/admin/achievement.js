@@ -24,3 +24,10 @@ export function deleteAchievement(id) {
     }
   })
 }
+
+export function adminTogglePublicStatus(id) {
+  return request({
+    url: `/admin/achievements/${id}/public`,
+    method: 'put'
+  })
+}

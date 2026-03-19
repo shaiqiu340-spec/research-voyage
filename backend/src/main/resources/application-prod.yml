@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: jdbc:mysql://production-db:3306/research_db?useUnicode=true&characterEncoding=utf8&useSSL=true&serverTimezone=Asia/Shanghai
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    username: root
+    password: 656916
 
 logging:
   level:

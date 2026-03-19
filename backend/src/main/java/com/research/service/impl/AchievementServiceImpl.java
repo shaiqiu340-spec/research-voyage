@@ -110,6 +110,8 @@ public class AchievementServiceImpl implements AchievementService {
         achievement.setImpactFactor(request.getImpactFactor());
         achievement.setPartitionLevel(request.getPartitionLevel());
         achievement.setSummary(request.getSummary());
+        achievement.setAttachment(request.getAttachment());
+        achievement.setIsPublic(false); // 默认不公开
         achievement.setStatus(0);
         achievement.setApplicantId(applicantId);
         
@@ -144,6 +146,61 @@ public class AchievementServiceImpl implements AchievementService {
         }
     }
 
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void togglePublicStatus(Long id, Long userId) {
+        Achievement achievement = achievementMapper.selectById(id);
+        if (achievement == null) {
+            throw new BusinessException("成果不存在");
+        }
+        
+        if (!achievement.getApplicantId().equals(userId)) {
+            throw new BusinessException("无权操作此成果");
+        }
+        
+        // 切换公开状态
+        achievement.setIsPublic(achievement.getIsPublic() == null || !achievement.getIsPublic());
+        achievementMapper.updateById(achievement);
+    }
+
+    @Override
+    public PageResult<AchievementVO> getPublicAchievements(Integer current, Integer size, String keyword, String type) {
+        Page<Achievement> page = new Page<>(current, size);
+        
+        LambdaQueryWrapper<Achievement> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Achievement::getIsPublic, true);
+        
+        if (StringUtils.hasText(keyword)) {
+            wrapper.like(Achievement::getAchievementName, keyword);
+        }
+        
+        if (StringUtils.hasText(type)) {
+            wrapper.eq(Achievement::getAchievementType, type);
+        }
+        
+        wrapper.orderByDesc(Achievement::getCreateTime);
+        
+        Page<Achievement> result = achievementMapper.selectPage(page, wrapper);
+        
+        List<AchievementVO> voList = result.getRecords().stream()
+            .map(this::convertToAchievementVO)
+            .collect(Collectors.toList());
+        
+        return new PageResult<>(voList, result.getTotal(), result.getSize(), result.getCurrent());
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void adminTogglePublicStatus(Long id) {
+        Achievement achievement = achievementMapper.selectById(id);
+        if (achievement == null) {
+            throw new BusinessException("成果不存在");
+        }
+        
+        achievement.setIsPublic(achievement.getIsPublic() == null || !achievement.getIsPublic());
+        achievementMapper.updateById(achievement);
+    }
+
     private AchievementVO convertToAchievementVO(Achievement achievement) {
         AchievementVO vo = new AchievementVO();
         vo.setId(achievement.getId());
@@ -156,6 +213,8 @@ public class AchievementServiceImpl implements AchievementService {
         vo.setImpactFactor(achievement.getImpactFactor());
         vo.setPartitionLevel(achievement.getPartitionLevel());
         vo.setSummary(achievement.getSummary());
+        vo.setAttachment(achievement.getAttachment());
+        vo.setIsPublic(achievement.getIsPublic());
         vo.setStatus(achievement.getStatus());
         vo.setApplicantId(achievement.getApplicantId());
         vo.setReviewOpinion(achievement.getReviewOpinion());

@@ -49,9 +49,20 @@
               <p v-if="item.journalOrPatent"><span>期刊/专利号：</span>{{ item.journalOrPatent }}</p>
               <p v-if="item.impactFactor"><span>影响因子：</span>{{ item.impactFactor }}</p>
               <p v-if="item.partitionLevel"><span>分区：</span>{{ item.partitionLevel }}</p>
+              <p v-if="item.attachment">
+                <span>附件：</span>
+                <el-link type="primary" @click="handleDownload(item)">下载附件</el-link>
+              </p>
             </div>
             <div class="achievement-actions">
               <el-button type="primary" size="small" @click="handleView(item)">查看详情</el-button>
+              <el-button 
+                :type="item.isPublic ? 'success' : 'info'" 
+                size="small" 
+                @click="handleTogglePublic(item)"
+              >
+                {{ item.isPublic ? '已公开' : '未公开' }}
+              </el-button>
               <el-button type="warning" size="small" @click="handleResubmit(item)" v-if="item.status === 2">重新提交</el-button>
             </div>
           </div>
@@ -94,7 +105,8 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
-import { getMyAchievements, getAchievementDetail } from '@/api/teacher/achievement'
+import { getMyAchievements, getAchievementDetail, togglePublicStatus } from '@/api/teacher/achievement'
+import request from '@/utils/request'
 
 const loading = ref(false)
 const tableData = ref([])
@@ -173,6 +185,38 @@ const handleView = async (row) => {
     dialogVisible.value = true
   } catch (error) {
     console.error(error)
+  }
+}
+
+const handleTogglePublic = async (item) => {
+  try {
+    await togglePublicStatus(item.id)
+    item.isPublic = !item.isPublic
+    ElMessage.success(item.isPublic ? '已设为公开' : '已设为不公开')
+  } catch (error) {
+    console.error(error)
+  }
+}
+
+const handleDownload = async (item) => {
+  try {
+    const res = await request({
+      url: `/teacher/achievements/${item.id}/attachment`,
+      method: 'get',
+      responseType: 'blob'
+    })
+    const blob = new Blob([res])
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.setAttribute('download', item.attachment)
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    window.URL.revokeObjectURL(url)
+  } catch (error) {
+    console.error(error)
+    ElMessage.error('下载失败')
   }
 }
 

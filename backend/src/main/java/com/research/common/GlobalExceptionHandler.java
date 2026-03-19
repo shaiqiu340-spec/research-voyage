@@ -44,6 +44,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public Result<String> handleException(Exception e) {
         log.error("系统异常：", e);
-        return Result.error(ErrorCode.INTERNAL_ERROR);
+        return Result.error(500, "系统内部错误: " + e.getMessage());
     }
 }

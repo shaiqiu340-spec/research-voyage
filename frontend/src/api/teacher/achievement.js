@@ -22,3 +22,18 @@ export function submitAchievement(data) {
     data
   })
 }
+
+export function togglePublicStatus(id) {
+  return request({
+    url: `/teacher/achievements/${id}/public`,
+    method: 'put'
+  })
+}
+
+export function getPublicAchievements(params) {
+  return request({
+    url: '/teacher/achievements/public',
+    method: 'get',
+    params
+  })
+}

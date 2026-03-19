@@ -28,4 +28,6 @@ public class AchievementSubmitRequest {
     private String partitionLevel;
 
     private String summary;
+
+    private String attachment;
 }

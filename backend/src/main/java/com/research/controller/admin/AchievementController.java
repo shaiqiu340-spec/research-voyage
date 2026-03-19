@@ -42,4 +42,11 @@ public class AchievementController {
         achievementService.deleteAchievement(id);
         return Result.success("记录已删除", null);
     }
+
+    @Operation(summary = "切换成果公开状态")
+    @PutMapping("/{id}/public")
+    public Result<String> adminTogglePublicStatus(@PathVariable Long id) {
+        achievementService.adminTogglePublicStatus(id);
+        return Result.success("操作成功", null);
+    }
 }

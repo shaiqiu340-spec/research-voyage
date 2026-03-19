@@ -314,6 +314,22 @@ public class ProjectServiceImpl implements ProjectService {
         vo.setUsedBudget(usedBudget);
         vo.setProcessingCount(0L);
         
+        // 统计成果数据
+        vo.setAchievementPaperCount(achievementMapper.selectCount(
+            new LambdaQueryWrapper<Achievement>()
+                .eq(Achievement::getAchievementType, "PAPER")
+        ));
+        
+        vo.setAchievementPatentCount(achievementMapper.selectCount(
+            new LambdaQueryWrapper<Achievement>()
+                .eq(Achievement::getAchievementType, "PATENT")
+        ));
+        
+        vo.setAchievementSoftwareCount(achievementMapper.selectCount(
+            new LambdaQueryWrapper<Achievement>()
+                .eq(Achievement::getAchievementType, "SOFTWARE")
+        ));
+        
         return vo;
     }
 

@@ -81,6 +81,12 @@ const routes = [
         meta: { title: '我的项目', icon: 'Folder' }
       },
       {
+        path: 'research-process',
+        name: 'ResearchProcess',
+        component: () => import('@/views/teacher/ResearchProcess.vue'),
+        meta: { title: '科研过程', icon: 'Notebook' }
+      },
+      {
         path: 'student-manage',
         name: 'StudentManage',
         component: () => import('@/views/teacher/StudentManage.vue'),
@@ -97,6 +103,12 @@ const routes = [
         name: 'MyAchievements',
         component: () => import('@/views/teacher/MyAchievements.vue'),
         meta: { title: '我的成果', icon: 'Trophy' }
+      },
+      {
+        path: 'achievement-bulletin',
+        name: 'AchievementBulletin',
+        component: () => import('@/views/teacher/AchievementBulletin.vue'),
+        meta: { title: '成果公告', icon: 'DataBoard' }
       },
       {
         path: 'my-applications',

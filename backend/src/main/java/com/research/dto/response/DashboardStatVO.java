@@ -23,4 +23,9 @@ public class DashboardStatVO {
     private Long approvedCount;
     
     private Long rejectedCount;
+
+    // 成果统计数据
+    private Long achievementPaperCount;
+    private Long achievementPatentCount;
+    private Long achievementSoftwareCount;
 }

@@ -13,6 +13,16 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
+import java.io.File;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
 @Tag(name = "教师端 - 成果管理")
 @RestController("teacherAchievementController")
 @RequestMapping("/api/teacher/achievements")
@@ -47,5 +57,52 @@ public class AchievementController {
             @AuthenticationPrincipal UserDetailsImpl userDetails) {
         achievementService.submitAchievement(userDetails.getId(), request);
         return Result.success("提交成功", null);
+    }
+
+    @Operation(summary = "切换成果公开状态")
+    @PutMapping("/{id}/public")
+    public Result<String> togglePublicStatus(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+        achievementService.togglePublicStatus(id, userDetails.getId());
+        return Result.success("操作成功", null);
+    }
+
+    @Operation(summary = "获取成果公告栏列表")
+    @GetMapping("/public")
+    public Result<PageResult<AchievementVO>> getPublicAchievements(
+            @RequestParam(defaultValue = "1") Integer current,
+            @RequestParam(defaultValue = "10") Integer size,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) String type) {
+        PageResult<AchievementVO> result = achievementService.getPublicAchievements(current, size, keyword, type);
+        return Result.success(result);
+    }
+
+    @Operation(summary = "下载成果附件")
+    @GetMapping("/{id}/attachment")
+    public ResponseEntity<Resource> downloadAttachment(@PathVariable Long id) {
+        AchievementVO achievement = achievementService.getAchievementDetail(id);
+        if (achievement == null || achievement.getAttachment() == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        try {
+            String baseDir = System.getProperty("user.dir");
+            String filePath = baseDir + File.separator + "uploads" + File.separator + "files" + File.separator + achievement.getAttachment();
+            File file = new File(filePath);
+
+            if (!file.exists()) {
+                return ResponseEntity.notFound().build();
+            }
+
+            Resource resource = new FileSystemResource(file);
+            return ResponseEntity.ok()
+                    .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + achievement.getAttachment() + "\"")
+                    .body(resource);
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 }

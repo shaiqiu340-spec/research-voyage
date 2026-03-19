@@ -48,6 +48,24 @@
     <el-form-item label="摘要">
       <el-input v-model="form.summary" type="textarea" :rows="3" placeholder="请输入成果摘要" />
     </el-form-item>
+    <el-form-item label="附件">
+      <el-upload
+        class="upload-demo"
+        action="/api/common/upload"
+        :on-success="handleUploadSuccess"
+        :on-error="handleUploadError"
+        :limit="1"
+        :show-file-list="true"
+        :headers="headers"
+      >
+        <el-button type="primary">点击上传</el-button>
+        <template #tip>
+          <div class="el-upload__tip">
+            支持任意格式文件，大小不超过 50MB
+          </div>
+        </template>
+      </el-upload>
+    </el-form-item>
     <el-form-item>
       <el-button @click="$emit('cancel')">取消</el-button>
       <el-button type="primary" @click="handleSubmit">提交审核</el-button>
@@ -60,6 +78,12 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { submitAchievement } from '@/api/teacher/achievement'
 import { getMyProjects } from '@/api/teacher/project'
+import { useUserStore } from '@/stores/modules/user'
+
+const userStore = useUserStore()
+const headers = computed(() => ({
+  Authorization: `Bearer ${userStore.token}`
+}))
 
 const emit = defineEmits(['success', 'cancel'])
 
@@ -74,8 +98,22 @@ const form = reactive({
   journalOrPatent: '',
   impactFactor: null,
   partitionLevel: '',
-  summary: ''
+  summary: '',
+  attachment: ''
 })
+
+const handleUploadSuccess = (response) => {
+  if (response.code === 200) {
+    form.attachment = response.data
+    ElMessage.success('上传成功')
+  } else {
+    ElMessage.error(response.message || '上传失败')
+  }
+}
+
+const handleUploadError = () => {
+  ElMessage.error('上传失败')
+}
 
 const rules = {
   achievementName: [{ required: true, message: '请输入成果名称', trigger: 'blur' }],

@@ -37,6 +37,10 @@ public class Achievement extends BaseEntity {
 
     private String summary;
 
+    private String attachment;
+
+    private Boolean isPublic;
+
     private Integer status;
 
     private Long applicantId;

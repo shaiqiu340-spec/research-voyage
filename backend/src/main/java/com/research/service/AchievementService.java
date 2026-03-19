@@ -15,4 +15,10 @@ public interface AchievementService {
     void submitAchievement(Long applicantId, AchievementSubmitRequest request);
 
     void deleteAchievement(Long id);
+
+    void togglePublicStatus(Long id, Long userId);
+
+    PageResult<AchievementVO> getPublicAchievements(Integer current, Integer size, String keyword, String type);
+
+    void adminTogglePublicStatus(Long id);
 }

@@ -33,6 +33,10 @@ public class AchievementVO {
 
     private String summary;
 
+    private String attachment;
+
+    private Boolean isPublic;
+
     private Integer status;
 
     private String statusText;

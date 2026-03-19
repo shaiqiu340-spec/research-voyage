@@ -37,9 +37,23 @@
             <el-tag :type="getStatusType(row.status)">{{ row.statusText }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="150" fixed="right">
+        <el-table-column label="公开状态" width="100">
+          <template #default="{ row }">
+            <el-tag :type="row.isPublic ? 'success' : 'info'">
+              {{ row.isPublic ? '已公开' : '未公开' }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" width="250" fixed="right">
           <template #default="{ row }">
             <el-button type="primary" link @click="handleView(row)">查看</el-button>
+            <el-button 
+              :type="row.isPublic ? 'warning' : 'success'" 
+              link 
+              @click="handleTogglePublic(row)"
+            >
+              {{ row.isPublic ? '取消公开' : '设为公开' }}
+            </el-button>
             <el-button type="danger" link @click="handleDelete(row)">删除</el-button>
           </template>
         </el-table-column>
@@ -81,7 +95,7 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { getAchievementList, getAchievementDetail, deleteAchievement } from '@/api/admin/achievement'
+import { getAchievementList, getAchievementDetail, deleteAchievement, adminTogglePublicStatus } from '@/api/admin/achievement'
 
 const loading = ref(false)
 const tableData = ref([])
@@ -138,6 +152,17 @@ const handleView = async (row) => {
     dialogVisible.value = true
   } catch (error) {
     console.error(error)
+  }
+}
+
+const handleTogglePublic = async (item) => {
+  try {
+    await adminTogglePublicStatus(item.id)
+    item.isPublic = !item.isPublic
+    ElMessage.success(item.isPublic ? '已设为公开' : '已取消公开')
+  } catch (error) {
+    console.error(error)
+    ElMessage.error('操作失败')
   }
 }
 

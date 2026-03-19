@@ -23,6 +23,10 @@
             <el-icon><Folder /></el-icon>
             <template #title>我的项目</template>
           </el-menu-item>
+          <el-menu-item index="/teacher/research-process">
+            <el-icon><Notebook /></el-icon>
+            <template #title>科研过程</template>
+          </el-menu-item>
           <el-menu-item index="/teacher/student-manage">
             <el-icon><User /></el-icon>
             <template #title>学生管理</template>
@@ -34,6 +38,10 @@
           <el-menu-item index="/teacher/my-achievements">
             <el-icon><Trophy /></el-icon>
             <template #title>我的成果</template>
+          </el-menu-item>
+          <el-menu-item index="/teacher/achievement-bulletin">
+            <el-icon><DataBoard /></el-icon>
+            <template #title>成果公告</template>
           </el-menu-item>
           <el-menu-item index="/teacher/my-applications">
             <el-icon><Document /></el-icon>
@@ -123,7 +131,9 @@ import {
   Fold,
   Expand,
   ArrowDown,
-  Bell
+  Bell,
+  Notebook,
+  DataBoard
 } from '@element-plus/icons-vue'
 import ProjectApplyForm from '@/components/business/ProjectApplyForm.vue'
 import ExpenseApplyForm from '@/components/business/ExpenseApplyForm.vue'

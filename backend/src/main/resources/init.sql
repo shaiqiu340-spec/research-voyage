@@ -233,3 +233,18 @@ INSERT INTO t_approval (approval_no, applicant_id, approval_type, business_id, t
 INSERT INTO t_notification (user_id, title, content, type, is_read, related_id) VALUES
 (2, '项目审批通过', '您申请的项目"人工智能算法研究"已通过审批', 'approval', 1, 1),
 (2, '经费申请审批通过', '您提交的"服务器采购"申请已通过审批', 'approval', 1, 2);
+
+-- ���й��̼�¼��
+DROP TABLE IF EXISTS t_research_process;
+CREATE TABLE t_research_process (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    project_id BIGINT,
+    title VARCHAR(200),
+    content TEXT,
+    record_date DATE,
+    attachments TEXT,
+    status INT DEFAULT 0,
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted INT DEFAULT 0
+);

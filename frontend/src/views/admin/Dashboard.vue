@@ -56,7 +56,7 @@
     </el-row>
     
     <el-row :gutter="24" style="margin-top: 24px;">
-      <el-col :span="16" :xs="24">
+      <el-col :span="12" :xs="24">
         <div class="card">
           <div class="card__header">
             <span class="title">最近审批动态</span>
@@ -65,7 +65,7 @@
             </el-button>
           </div>
           <el-table :data="recentApprovals" style="width: 100%" :header-cell-style="{ background: '#f5f7fa' }">
-            <el-table-column prop="applicantName" label="申请人" width="120">
+            <el-table-column prop="applicantName" label="申请人" width="100">
               <template #default="{ row }">
                 <div class="user-info">
                   <el-avatar :size="24" :src="row.applicantAvatar" icon="UserFilled" />
@@ -73,13 +73,13 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column prop="title" label="申请事项" min-width="180" show-overflow-tooltip />
-            <el-table-column prop="approvalTypeText" label="类型" width="100">
+            <el-table-column prop="title" label="申请事项" min-width="150" show-overflow-tooltip />
+            <el-table-column prop="approvalTypeText" label="类型" width="80">
               <template #default="{ row }">
                 <el-tag effect="light" size="small">{{ row.approvalTypeText }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="statusText" label="状态" width="100">
+            <el-table-column prop="statusText" label="状态" width="80">
               <template #default="{ row }">
                 <div class="status-indicator" :class="getStatusClass(row.status)">
                   <span class="dot"></span>
@@ -87,17 +87,27 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column prop="createTime" label="提交时间" width="160" />
+            <el-table-column prop="createTime" label="提交时间" width="140" />
           </el-table>
         </div>
       </el-col>
-      <el-col :span="8" :xs="24">
+      <el-col :span="6" :xs="24">
         <div class="card h-full">
           <div class="card__header">
             <span class="title">审批结果分布</span>
           </div>
           <div class="chart-container">
             <div ref="chartRef" style="height: 300px; width: 100%;"></div>
+          </div>
+        </div>
+      </el-col>
+      <el-col :span="6" :xs="24">
+        <div class="card h-full">
+          <div class="card__header">
+            <span class="title">成果类型分布</span>
+          </div>
+          <div class="chart-container">
+            <div ref="achievementChartRef" style="height: 300px; width: 100%;"></div>
           </div>
         </div>
       </el-col>
@@ -117,6 +127,7 @@ const userStore = useUserStore()
 const stat = ref({})
 const recentApprovals = ref([])
 const chartRef = ref(null)
+const achievementChartRef = ref(null)
 
 const currentDate = computed(() => {
   return dayjs().format('YYYY年MM月DD日')
@@ -216,10 +227,73 @@ const initChart = () => {
   })
 }
 
+const initAchievementChart = () => {
+  if (!achievementChartRef.value) return
+  
+  const chart = echarts.init(achievementChartRef.value)
+  
+  const option = {
+    tooltip: {
+      trigger: 'item',
+      formatter: '{b}: {c} ({d}%)'
+    },
+    legend: {
+      bottom: '5%',
+      left: 'center',
+      icon: 'circle'
+    },
+    color: ['#409EFF', '#E6A23C', '#67C23A'],
+    series: [
+      {
+        name: '成果分布',
+        type: 'pie',
+        radius: ['50%', '70%'],
+        avoidLabelOverlap: false,
+        itemStyle: {
+          borderRadius: 8,
+          borderColor: '#fff',
+          borderWidth: 2
+        },
+        label: {
+          show: false,
+          position: 'center'
+        },
+        emphasis: {
+          label: {
+            show: true,
+            fontSize: 20,
+            fontWeight: 'bold'
+          },
+          scale: true,
+          scaleSize: 10
+        },
+        labelLine: {
+          show: false
+        },
+        data: [
+          { value: stat.value.achievementPaperCount || 0, name: '论文' },
+          { value: stat.value.achievementPatentCount || 0, name: '专利' },
+          { value: stat.value.achievementSoftwareCount || 0, name: '软著' }
+        ]
+      }
+    ]
+  }
+  
+  chart.setOption(option)
+  
+  window.addEventListener('resize', () => {
+    chart.resize()
+  })
+}
+
 onMounted(() => {
-  fetchStat()
+  fetchStat().then(() => {
+    setTimeout(() => {
+      initChart()
+      initAchievementChart()
+    }, 100)
+  })
   fetchRecentApprovals()
-  setTimeout(initChart, 100)
 })
 </script>
 
